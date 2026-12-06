@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#F3F4FA">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Ugo Brain training 4ème</title>
+    <meta name="apple-mobile-web-app-title" content="Ugo Brain">
+    <!-- Icône d'écran d'accueil iOS (Partager > Sur l'écran d'accueil).
+         Pour la changer : remplace simplement le fichier icons/icon.png -->
+    <link rel="apple-touch-icon" href="icons/icon.png">
+    <link rel="icon" type="image/png" href="icons/icon.png">
+    <!-- Applique le mode clair/sombre AVANT l'affichage (évite le flash blanc) -->
+    <script>
+        (function () {
+            var mode = 'light';
+            try {
+                var saved = localStorage.getItem('mathquiz4eme_mode');
+                if (saved === 'light' || saved === 'dark') {
+                    mode = saved;
+                } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                    mode = 'dark';
+                }
+            } catch (e) { /* stockage indisponible : mode clair */ }
+            document.documentElement.setAttribute('data-mode', mode);
+        })();
+    </script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Icônes (sprite SVG) -->
+    <svg id="icon-sprite" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+        <symbol id="i-thales" viewBox="0 0 24 24">
+            <path d="M12 3.2 3.4 20.4h17.2z"/>
+            <path d="M7.6 12h8.8"/>
+        </symbol>
+        <symbol id="i-pythagore" viewBox="0 0 24 24">
+            <path d="M4.5 4.5v15h15z"/>
+            <path d="M4.5 15.5h4v4"/>
+        </symbol>
+        <symbol id="i-litteral" viewBox="0 0 24 24">
+            <text x="11" y="18" text-anchor="middle" font-size="16" font-weight="800" font-style="italic" fill="currentColor" stroke="none" font-family="Georgia, 'Times New Roman', serif">x</text>
+            <text x="18.6" y="10" text-anchor="middle" font-size="9" font-weight="800" fill="currentColor" stroke="none" font-family="-apple-system, system-ui, sans-serif">2</text>
+        </symbol>
+        <symbol id="i-fractions" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="8.6"/>
+            <path d="M12 12V3.4M12 12l7.4 4.3" />
+            <path d="M12 12V3.4A8.6 8.6 0 0 1 19.4 16.3z" fill="currentColor" fill-opacity=".35" stroke="none"/>
+        </symbol>
+        <symbol id="i-book" viewBox="0 0 24 24">
+            <path d="M12 6.8C10.4 5.2 8 4.6 4 4.6v12.8c4 0 6.4.6 8 2.2 1.6-1.6 4-2.2 8-2.2V4.6c-4 0-6.4.6-8 2.2z"/>
+            <path d="M12 6.8v12.8"/>
+        </symbol>
+        <symbol id="i-target" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="8.6"/>
+            <circle cx="12" cy="12" r="4.6"/>
+            <circle cx="12" cy="12" r="1" fill="currentColor"/>
+        </symbol>
+        <symbol id="i-calendar" viewBox="0 0 24 24">
+            <rect x="3.5" y="5" width="17" height="15.5" rx="3.5"/>
+            <path d="M3.5 10h17M8 3v4M16 3v4"/>
+        </symbol>
+        <symbol id="i-refresh" viewBox="0 0 24 24">
+            <path d="M20 11.5a8 8 0 1 0-2.3 5.6"/>
+            <path d="M20.2 4.5v7h-7"/>
+        </symbol>
+        <symbol id="i-home" viewBox="0 0 24 24">
+            <path d="M3.8 11.2 12 4l8.2 7.2"/>
+            <path d="M6 10v9.5h4.4V14.2h3.2v5.3H18V10"/>
+        </symbol>
+        <symbol id="i-trash" viewBox="0 0 24 24">
+            <path d="M4 7h16M9.5 7V4.6h5V7M6.6 7l.9 13h9l.9-13M10.2 11v6M13.8 11v6"/>
+        </symbol>
+        <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></symbol>
+        <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></symbol>
+        <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13.2 6.2 19 12l-5.8 5.8"/></symbol>
+        <symbol id="i-sun" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2.8v2.2M12 19v2.2M2.8 12H5M19 12h2.2M5.5 5.5l1.6 1.6M16.9 16.9l1.6 1.6M18.5 5.5l-1.6 1.6M7.1 16.9l-1.6 1.6"/>
+        </symbol>
+        <symbol id="i-moon" viewBox="0 0 24 24">
+            <path d="M20 14.4A8.4 8.4 0 0 1 9.6 4a8.4 8.4 0 1 0 10.4 10.4z"/>
+        </symbol>
+        <symbol id="i-construction" viewBox="0 0 24 24">
+            <path d="M10.2 3.8h3.6l3.9 14.6H6.3z"/>
+            <path d="M8.7 10.2h6.6M7.5 14.4h9"/>
+            <path d="M4 20.6h16"/>
+        </symbol>
+    </svg>
+
+    <div class="app-container">
+        <!-- Bouton mode clair / sombre -->
+        <button type="button" class="theme-toggle" id="mode-toggle" aria-label="Passer en mode sombre" title="Mode sombre / clair">
+            <svg class="ico i-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+            <svg class="ico i-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+        </button>
+
+        <!-- Écran d'accueil -->
+        <div id="home-screen" class="screen active">
+            <div class="header">
+                <span class="brand-mark" id="home-mark" aria-hidden="true">π</span>
+                <h1>Ugo Brain training <span class="grade">4ème</span></h1>
+                <p class="subtitle" id="home-subtitle">Maîtrise les maths avec des cours et des quiz interactifs !</p>
+            </div>
+
+            <p class="section-label" id="home-section-label">Choisis un thème</p>
+            <!-- Les thèmes sont générés depuis la matière active (voir subjects.js / matiere-*.js) -->
+            <div class="theme-grid" id="theme-grid"></div>
+
+            <!-- Affiché à la place des thèmes quand la matière est « en construction » -->
+            <div class="construction" id="construction" role="status" hidden>
+                <div class="construction-tape" aria-hidden="true"></div>
+                <div class="construction-body">
+                    <div class="construction-icon" aria-hidden="true"><svg class="ico"><use href="#i-construction"/></svg></div>
+                    <h2 class="construction-title">Under construction</h2>
+                    <p class="construction-text" id="construction-text"></p>
+                </div>
+                <div class="construction-tape" aria-hidden="true"></div>
+            </div>
+
+            <button type="button" class="history-entry" id="history-entry-btn" onclick="openHistory()">
+                <span class="history-entry-icon"><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg></span>
+                <span class="history-entry-text">
+                    <strong>Mon historique</strong>
+                    <small id="history-entry-sub">Retrouve tes résultats et corrections</small>
+                </span>
+                <span class="history-entry-count" id="history-entry-count">0</span>
+            </button>
+        </div>
+
+        <!-- Écran de sélection (Cours ou Quiz) -->
+        <div id="selection-screen" class="screen">
+            <button class="back-button" onclick="showScreen('home-screen')"><svg class="ico" aria-hidden="true"><use href="#i-chevron-left"/></svg>Retour</button>
+
+            <div class="selection-header">
+                <h2 id="selection-title"></h2>
+            </div>
+
+            <div class="selection-buttons">
+                <button class="big-button" id="btn-course" onclick="showCourse()">
+                    <span class="button-icon"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg></span>
+                    <span class="button-text">
+                        <strong>Voir le Cours</strong>
+                        <small>Relis les notions essentielles et les exemples</small>
+                    </span>
+                    <span class="button-go" aria-hidden="true"><svg class="ico"><use href="#i-chevron-right"/></svg></span>
+                </button>
+
+                <button class="big-button" id="btn-quiz" onclick="showDifficultySelection()">
+                    <span class="button-icon"><svg class="ico" aria-hidden="true"><use href="#i-target"/></svg></span>
+                    <span class="button-text">
+                        <strong>Faire un Quiz</strong>
+                        <small>Teste-toi et découvre les corrections détaillées</small>
+                    </span>
+                    <span class="button-go" aria-hidden="true"><svg class="ico"><use href="#i-chevron-right"/></svg></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Écran de sélection de difficulté -->
+        <div id="difficulty-screen" class="screen">
+            <button class="back-button" onclick="showScreen('selection-screen')"><svg class="ico" aria-hidden="true"><use href="#i-chevron-left"/></svg>Retour</button>
+
+            <div class="difficulty-header">
+                <h2>Choisis ton niveau</h2>
+            </div>
+
+            <div class="difficulty-buttons">
+                <button class="difficulty-btn easy" data-level="facile" onclick="startQuiz('facile')">
+                    <span class="difficulty-icon level" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="difficulty-info">
+                        <span class="difficulty-text">Facile</span>
+                        <span class="difficulty-desc">Pour débuter en douceur</span>
+                    </span>
+                    <span class="button-go" aria-hidden="true"><svg class="ico"><use href="#i-chevron-right"/></svg></span>
+                </button>
+
+                <button class="difficulty-btn medium" data-level="moyen" onclick="startQuiz('moyen')">
+                    <span class="difficulty-icon level" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="difficulty-info">
+                        <span class="difficulty-text">Moyen</span>
+                        <span class="difficulty-desc">Pour s'entraîner</span>
+                    </span>
+                    <span class="button-go" aria-hidden="true"><svg class="ico"><use href="#i-chevron-right"/></svg></span>
+                </button>
+
+                <button class="difficulty-btn hard" data-level="difficile" onclick="startQuiz('difficile')">
+                    <span class="difficulty-icon level" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="difficulty-info">
+                        <span class="difficulty-text">Difficile</span>
+                        <span class="difficulty-desc">Pour les champions</span>
+                    </span>
+                    <span class="button-go" aria-hidden="true"><svg class="ico"><use href="#i-chevron-right"/></svg></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Écran de cours -->
+        <div id="course-screen" class="screen">
+            <button class="back-button" onclick="showScreen('selection-screen')"><svg class="ico" aria-hidden="true"><use href="#i-chevron-left"/></svg>Retour</button>
+
+            <div class="course-container" id="course-content">
+                <!-- Le contenu du cours sera inséré ici -->
+            </div>
+        </div>
+
+        <!-- Écran de quiz -->
+        <div id="quiz-screen" class="screen">
+            <div class="quiz-header">
+                <button class="back-button" onclick="confirmQuit()"><svg class="ico" aria-hidden="true"><use href="#i-chevron-left"/></svg>Quitter</button>
+                <div class="quiz-progress">
+                    <span id="question-counter">Question 1/5</span>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quiz-container">
+                <div class="question-box">
+                    <h3 id="question-text"></h3>
+                </div>
+
+                <div class="options-container" id="options-container">
+                    <!-- Les options seront insérées ici -->
+                </div>
+
+                <button class="next-button" id="next-button" onclick="nextQuestion()" disabled>
+                    Suivant<svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Écran d'historique -->
+        <div id="history-screen" class="screen">
+            <button class="back-button" onclick="showScreen('home-screen')"><svg class="ico" aria-hidden="true"><use href="#i-chevron-left"/></svg>Retour</button>
+
+            <div class="history-header">
+                <h2>Mon historique</h2>
+                <p class="history-retention">Les résultats et corrections sont conservés 1 an.</p>
+            </div>
+
+            <div class="history-stats" id="history-stats"></div>
+            <div class="history-filters" id="history-filters"></div>
+            <div id="history-list"></div>
+
+            <button type="button" class="history-clear" id="history-clear-btn" onclick="clearHistory()" hidden>
+                <svg class="ico" aria-hidden="true"><use href="#i-trash"/></svg>Effacer tout l'historique
+            </button>
+        </div>
+
+        <!-- Écran de résultats -->
+        <div id="results-screen" class="screen">
+            <div class="results-container">
+                <div class="history-bar" id="history-bar" hidden>
+                    <button class="back-button" onclick="backToHistory()"><svg class="ico" aria-hidden="true"><use href="#i-chevron-left"/></svg>Historique</button>
+                    <div class="history-bar-info">
+                        <strong id="history-bar-date"></strong>
+                        <span id="history-bar-meta"></span>
+                        <small id="history-bar-expiry"></small>
+                    </div>
+                </div>
+
+                <div class="results-header">
+                    <div class="score-circle" id="score-circle">
+                        <span id="score-percentage">0%</span>
+                    </div>
+                    <h2 id="results-title">Bravo !</h2>
+                    <p id="results-message"></p>
+                </div>
+
+                <div class="score-details">
+                    <div class="score-item">
+                        <span class="score-label">Note</span>
+                        <span class="score-value" id="score-value">0/5</span>
+                    </div>
+                    <div class="score-item">
+                        <span class="score-label">Bonnes réponses</span>
+                        <span class="score-value correct" id="correct-answers">0</span>
+                    </div>
+                    <div class="score-item">
+                        <span class="score-label">Mauvaises réponses</span>
+                        <span class="score-value incorrect" id="incorrect-answers">0</span>
+                    </div>
+                </div>
+
+                <p class="save-note" id="save-note" hidden></p>
+
+                <div class="corrections-container" id="corrections-container">
+                    <!-- Les corrections détaillées seront insérées ici -->
+                </div>
+
+                <div class="results-buttons" id="results-buttons">
+                    <button class="big-button primary" onclick="retryQuiz()">
+                        <svg class="ico" aria-hidden="true"><use href="#i-refresh"/></svg>
+                        <span class="button-text">Recommencer</span>
+                    </button>
+
+                    <button class="big-button secondary" onclick="showScreen('home-screen')">
+                        <svg class="ico" aria-hidden="true"><use href="#i-home"/></svg>
+                        <span class="button-text">Accueil</span>
+                    </button>
+                </div>
+
+                <button type="button" class="history-delete" id="history-delete-btn" onclick="deleteCurrentHistoryEntry()" hidden>
+                    <svg class="ico" aria-hidden="true"><use href="#i-trash"/></svg>Supprimer ce résultat
+                </button>
+            </div>
+        </div>
+
+        <!-- Barre d'onglets : une entrée par matière (générée depuis le registre des matières) -->
+        <nav class="tabbar" id="tabbar" aria-label="Matières" hidden></nav>
+    </div>
+
+    <script src="data.js"></script>
+    <!-- Matières : subjects.js = registre ; un fichier matiere-xxx.js par onglet.
+         Pour ajouter une matière : ajouter UNE ligne <script> ci-dessous (voir AJOUTER_UNE_MATIERE.md) -->
+    <script src="subjects.js"></script>
+    <script src="matiere-maths.js"></script>
+    <script src="matiere-physique-chimie.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
