@@ -11,8 +11,8 @@ design, ni à la logique de l'application.
 | `index.html` | Page de l'application | **1 ligne** à ajouter (voir ci-dessous) |
 | `script.js`, `styles.css` | Fonctionnement et design | Non |
 | `subjects.js` | Registre des matières | Non |
-| `matiere-maths.js` + `data.js` | Onglet Maths : cours et quiz | Non |
-| `matiere-physique-chimie.js` | Onglet Physique-Chimie (en construction) | Non (à remplir plus tard) |
+| `matiere-maths.js` + `data.js` + `data-maths-complement.js` | Onglet Maths : cours et quiz | Non |
+| `matiere-physique-chimie.js` | Onglet Physique-Chimie (12 thèmes actifs) | Non (déjà rempli) |
 | `matiere-xxx.js` | **Une matière** (cours, quiz, couleurs, icône) | **À créer** |
 | `_modele-matiere.js` | Modèle prêt à copier | Non (on le copie) |
 
@@ -65,3 +65,11 @@ garde le nom complet.
 Les cours et les quiz de Maths (`data.js`), l'historique sur 1 an, le mode clair/sombre et l'appel du
 logo (`icons/icon.png`) sont inchangés. Quand tu ouvres un thème, l'écran Cours / Quiz, les niveaux,
 les résultats et l'historique s'affichent exactement comme avant.
+
+
+## Contenus 4ème (version enrichie)
+- Maths : 16 thèmes, dont les 4 thèmes historiques inchangés, 240 questions.
+- Physique-Chimie : 12 thèmes, 180 questions.
+- Chaque thème : un cours, 5 questions pour chacun des 3 niveaux.
+- `data-maths-complement.js` doit être publié avec `index.html` et les autres fichiers JS.
+- Historique : sauvegarde par matière et thème, conservation locale pendant un an dans le même navigateur.
