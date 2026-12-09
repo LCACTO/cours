@@ -73,3 +73,8 @@ les résultats et l'historique s'affichent exactement comme avant.
 - Chaque thème : un cours, 5 questions pour chacun des 3 niveaux.
 - `data-maths-complement.js` doit être publié avec `index.html` et les autres fichiers JS.
 - Historique : sauvegarde par matière et thème, conservation locale pendant un an dans le même navigateur.
+
+## Technologie (nouvel onglet)
+- 12 thèmes, 12 cours et 180 questions sur trois niveaux.
+- Ajouter `matiere-technologie.js` avec les autres fichiers lors du déploiement.
+- L’historique des quiz est partagé et filtrable par matière.
