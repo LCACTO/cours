@@ -23,7 +23,7 @@ function showScreen(screenId) {
 
     // L'accueil est le niveau « matière » : on retire la couleur du thème précédent
     const app = document.querySelector('.app-container');
-    if (screenId === 'home-screen') app.removeAttribute('data-theme');
+    if (screenId === 'home-screen') { app.removeAttribute('data-theme'); renderSubjectOverview(); }
 
     // Barre d'onglets visible sur les écrans de navigation (pas pendant un quiz ni les résultats)
     app.classList.toggle('with-tabbar', TABBAR_SCREENS.indexOf(screenId) !== -1 && SUBJECTS.length > 0);
@@ -105,8 +105,43 @@ function renderTabs() {
         </button>`).join('');
 }
 
+    // Bandeau global : un quiz = un couple (thème, difficulté) disponible.
+    // Les répétitions comptent une seule fois pour la progression, mais chaque
+    // tentative enregistrée contribue à la moyenne de sa matière.
+    function renderSubjectOverview() {
+        const host = document.getElementById('subject-overview');
+        if (!host) return;
+        const history = getHistory();
+        host.innerHTML = SUBJECTS.filter(s => !s.underConstruction).map(s => {
+            const available = new Set();
+            s.themes.forEach(t => {
+                const levels = s.quizzes[t.id] || {};
+                Object.keys(levels).forEach(level => {
+                    if (Array.isArray(levels[level]) && levels[level].length > 0)
+                        available.add(t.id + '/' + level);
+                });
+            });
+            const attempts = history.filter(e => e.subject === s.id &&
+                available.has(e.theme + '/' + e.difficulty) &&
+                Number.isFinite(e.score) && Number.isFinite(e.total) && e.total > 0);
+            const completed = new Set(attempts.map(e => e.theme + '/' + e.difficulty)).size;
+            const total = available.size;
+            const pct = total ? Math.round(completed / total * 100) : 0;
+            const avg = attempts.length ? (attempts.reduce((sum, e) => sum + e.score / e.total * 20, 0) / attempts.length) : null;
+            const note = avg === null ? '—' : avg.toLocaleString('fr-FR', {maximumFractionDigits: 1});
+            const name = esc(s.tabLabel || s.label);
+            const label = `${esc(s.label)} : ${completed} quiz sur ${total} réalisés (${pct} %)` +
+                (avg === null ? ', pas encore de note' : `, note moyenne ${note} sur 20`);
+            return `<div class="overview-tile" ${s.id === currentSubject ? 'data-current="true"' : ''} role="group" aria-label="${label}">
+                <div class="overview-name">${name}</div>
+                <div class="overview-values"><span class="overview-pct">${pct}%</span><span class="overview-avg">${avg === null ? '<b>—</b>' : `<b>${note}</b>/20`}</span></div>
+                <div class="overview-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div>
+            </div>`;
+        }).join('') || '<p class="overview-empty">Aucun quiz disponible.</p>';
+    }
 // Accueil de la matière active : pastille, phrase d'accroche et cartes des thèmes
 function renderHome() {
+    renderSubjectOverview();
     const s = getSubject(currentSubject);
     const grid = document.getElementById('theme-grid');
     if (!s) {

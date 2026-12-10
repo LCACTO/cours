@@ -1594,3 +1594,32 @@ html[data-mode="dark"] .selection-buttons .big-button::before { opacity: 0.8; }
 @media (prefers-reduced-motion: reduce) {
     * { animation: none !important; transition: none !important; }
 }
+
+/* Bandeau de progression global sur l'accueil : une ligne, une tuile par matière */
+.overview-wrap { margin: 0 0 16px; --ov-green: #047857; }
+html[data-mode="dark"] .overview-wrap { --ov-green: #34D399; }
+.overview-head { display: flex; align-items: center; justify-content: space-between; gap: 6px 10px; flex-wrap: wrap; margin: 0 2px 7px; }
+.overview-head strong { font-size: .84rem; font-weight: 800; color: var(--text); }
+.overview-legend { display: flex; gap: 10px; font-size: .66rem; font-weight: 600; color: var(--muted); }
+.overview-legend span { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.overview-legend i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.overview-legend .dot-pct { background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+.overview-legend .dot-avg { background: var(--ov-green); }
+.overview-banner { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; }
+.overview-tile { position: relative; overflow: hidden; min-width: 0; padding: 8px 10px 11px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); }
+.overview-tile[data-current="true"] { border-color: var(--accent-line); background: linear-gradient(180deg, var(--accent-soft), var(--surface)); }
+.overview-name { margin-bottom: 2px; font-size: .68rem; font-weight: 700; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.overview-tile[data-current="true"] .overview-name { color: var(--accent-text); }
+.overview-values { display: flex; align-items: baseline; justify-content: space-between; gap: 4px; white-space: nowrap; }
+.overview-pct { font-size: 1.02rem; font-weight: 800; letter-spacing: -.3px; color: var(--accent-text); }
+.overview-avg { font-size: .68rem; color: var(--muted); }
+.overview-avg b { font-size: .78rem; color: var(--ov-green); }
+.overview-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--surface-3); }
+.overview-bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+.overview-empty { color: var(--muted); font-size: .8rem; }
+@media (max-width: 340px) {
+    .overview-pct { font-size: .9rem; }
+    .overview-avg { font-size: .62rem; }
+    .overview-tile { padding: 7px 7px 11px; }
+    .overview-legend { gap: 6px; font-size: .6rem; }
+}
